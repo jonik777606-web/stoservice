@@ -1,0 +1,1174 @@
+﻿#sto-glass-2026 {
+      --bg: #f7f8f3;
+      --surface: #ffffff;
+      --surface-soft: #eff2ea;
+      --ink: #101a2d;
+      --navy: #101a2d;
+      --navy-2: #142441;
+      --navy-deep: #0b1322;
+      --muted: #5b677d;
+      --line: #dfe4e0;
+      --lime: #c5ff46;
+      --lime-hover: #d3ff6f;
+      --electric: #2955fc;
+      --electric-dark: #1235d9;
+      --teal: #0f242c;
+      --wa: #16a34a;
+      --wa-hover: #15803d;
+      --warn: #d97706;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --shadow-sm: 0 4px 16px rgba(16, 26, 45, 0.06);
+      --shadow-md: 0 14px 36px rgba(16, 26, 45, 0.10);
+      font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      box-sizing: border-box;
+    }
+
+    #sto-glass-2026 *,
+    #sto-glass-2026 *::before,
+    #sto-glass-2026 *::after {
+      box-sizing: border-box;
+    }
+
+    #sto-glass-2026 a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    #sto-glass-2026 .sg-container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Top Utility Bar */
+    #sto-glass-2026 .sg-topbar {
+      background: var(--navy-2);
+      color: #dce4f5;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    #sto-glass-2026 .sg-topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 36px;
+      padding: 6px 0;
+      flex-wrap: wrap;
+    }
+
+    #sto-glass-2026 .sg-status-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--lime);
+      margin-right: 6px;
+      box-shadow: 0 0 8px var(--lime);
+    }
+
+    /* Header */
+    #sto-glass-2026 .sg-header {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: rgba(250, 251, 246, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    #sto-glass-2026 .sg-header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 76px;
+    }
+
+    #sto-glass-2026 .sg-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    #sto-glass-2026 .sg-logo-mark {
+      display: flex;
+      gap: 4px;
+      align-items: center;
+      padding: 8px 10px;
+      background: var(--navy);
+      border-radius: 10px;
+    }
+
+    #sto-glass-2026 .sg-logo-mark span {
+      display: block;
+      width: 4px;
+      height: 18px;
+      transform: skewX(-18deg);
+      border-radius: 2px;
+    }
+
+    #sto-glass-2026 .sg-logo-mark span:nth-child(1) { background: #ffffff; }
+    #sto-glass-2026 .sg-logo-mark span:nth-child(2) { background: var(--lime); }
+    #sto-glass-2026 .sg-logo-mark span:nth-child(3) { background: var(--electric); }
+
+    #sto-glass-2026 .sg-brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.05;
+    }
+
+    #sto-glass-2026 .sg-brand-title {
+      font-size: 19px;
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      color: var(--navy);
+    }
+
+    #sto-glass-2026 .sg-brand-sub {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-top: 3px;
+    }
+
+    #sto-glass-2026 .sg-nav {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    #sto-glass-2026 .sg-nav a {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--navy);
+      transition: color 0.18s ease;
+      white-space: nowrap;
+    }
+
+    #sto-glass-2026 .sg-nav a:hover {
+      color: var(--electric);
+    }
+
+    #sto-glass-2026 .sg-header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    #sto-glass-2026 .sg-phone-link {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--navy);
+      white-space: nowrap;
+    }
+
+    #sto-glass-2026 .sg-phone-link:hover {
+      color: var(--electric);
+    }
+
+    /* Buttons */
+    #sto-glass-2026 .sg-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 14px;
+      padding: 13px 22px;
+      border-radius: 12px;
+      border: 1.5px solid transparent;
+      cursor: pointer;
+      transition: transform 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+      text-align: center;
+      line-height: 1.2;
+    }
+
+    #sto-glass-2026 .sg-btn:active {
+      transform: translateY(1px);
+    }
+
+    #sto-glass-2026 .sg-btn-lime {
+      background: var(--lime);
+      color: var(--navy);
+      box-shadow: 0 6px 18px rgba(197, 255, 70, 0.35);
+    }
+
+    #sto-glass-2026 .sg-btn-lime:hover {
+      background: var(--lime-hover);
+      transform: translateY(-1px);
+    }
+
+    #sto-glass-2026 .sg-btn-navy {
+      background: var(--navy);
+      color: #ffffff;
+      box-shadow: 0 8px 22px rgba(16, 26, 45, 0.18);
+    }
+
+    #sto-glass-2026 .sg-btn-navy:hover {
+      background: var(--navy-2);
+      transform: translateY(-1px);
+    }
+
+    #sto-glass-2026 .sg-btn-wa {
+      background: var(--wa);
+      color: #ffffff;
+      box-shadow: 0 8px 22px rgba(22, 163, 74, 0.25);
+    }
+
+    #sto-glass-2026 .sg-btn-wa:hover {
+      background: var(--wa-hover);
+      transform: translateY(-1px);
+    }
+
+    #sto-glass-2026 .sg-btn-outline {
+      background: transparent;
+      color: var(--navy);
+      border-color: var(--navy);
+    }
+
+    #sto-glass-2026 .sg-btn-outline:hover {
+      background: var(--navy);
+      color: #ffffff;
+    }
+
+    #sto-glass-2026 .sg-btn-sm {
+      padding: 10px 16px;
+      font-size: 13px;
+      border-radius: 10px;
+    }
+
+    /* Breadcrumbs */
+    #sto-glass-2026 .sg-breadcrumbs {
+      padding: 16px 0 6px;
+      font-size: 12.5px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    #sto-glass-2026 .sg-breadcrumbs a:hover {
+      color: var(--electric);
+      text-decoration: underline;
+    }
+
+    /* Hero Section */
+    #sto-glass-2026 .sg-hero {
+      padding: 20px 0 56px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    #sto-glass-2026 .sg-trust-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+
+    #sto-glass-2026 .sg-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--navy);
+      box-shadow: 0 2px 6px rgba(16, 26, 45, 0.03);
+    }
+
+    #sto-glass-2026 .sg-pill-accent {
+      background: var(--navy);
+      color: var(--lime);
+      border-color: var(--navy);
+    }
+
+    #sto-glass-2026 .sg-hero-grid {
+      display: grid;
+      grid-template-columns: 1.12fr 0.88fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    #sto-glass-2026 .sg-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--electric);
+      margin-bottom: 12px;
+    }
+
+    #sto-glass-2026 .sg-kicker::before {
+      content: "";
+      display: inline-block;
+      width: 22px;
+      height: 3px;
+      background: var(--electric);
+      border-radius: 2px;
+    }
+
+    #sto-glass-2026 .sg-h1 {
+      margin: 0 0 18px;
+      font-size: clamp(32px, 4.4vw, 52px);
+      font-weight: 900;
+      line-height: 1.04;
+      letter-spacing: -0.045em;
+      color: var(--navy);
+    }
+
+    #sto-glass-2026 .sg-h1-accent {
+      color: var(--electric);
+      display: inline-block;
+      position: relative;
+    }
+
+    #sto-glass-2026 .sg-h1-underline {
+      position: relative;
+      display: inline-block;
+      z-index: 1;
+    }
+
+    #sto-glass-2026 .sg-h1-underline::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 3px;
+      height: 10px;
+      background: var(--lime);
+      z-index: -1;
+      border-radius: 4px;
+    }
+
+    #sto-glass-2026 .sg-lead {
+      font-size: 17px;
+      color: #2f3b52;
+      margin: 0 0 24px;
+      max-width: 580px;
+    }
+
+    #sto-glass-2026 .sg-hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    #sto-glass-2026 .sg-hero-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+    }
+
+    #sto-glass-2026 .sg-metric strong {
+      display: block;
+      font-size: 20px;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      color: var(--navy);
+    }
+
+    #sto-glass-2026 .sg-metric span {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    /* Interactive Windshield Visualizer Card */
+    #sto-glass-2026 .sg-visualizer {
+      background: var(--teal);
+      color: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-md);
+      border: 1px solid rgba(197, 255, 70, 0.22);
+    }
+
+    #sto-glass-2026 .sg-vis-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    #sto-glass-2026 .sg-vis-tag {
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--lime);
+    }
+
+    #sto-glass-2026 .sg-vis-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.10);
+      color: #e2e8f0;
+    }
+
+    #sto-glass-2026 .sg-vis-tabs {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    #sto-glass-2026 .sg-vis-tab {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #dbe6ea;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 10px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.16s ease;
+    }
+
+    #sto-glass-2026 .sg-vis-tab:hover {
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    #sto-glass-2026 .sg-vis-tab.is-active {
+      background: var(--lime);
+      color: var(--navy);
+      border-color: var(--lime);
+    }
+
+    #sto-glass-2026 .sg-vis-svg-box {
+      background: linear-gradient(160deg, #16333d 0%, #0b1a20 100%);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #sto-glass-2026 .sg-vis-info {
+      background: rgba(255, 255, 255, 0.06);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+
+    #sto-glass-2026 .sg-vis-info-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: #ffffff;
+      margin: 0 0 6px;
+    }
+
+    #sto-glass-2026 .sg-vis-info-desc {
+      font-size: 13px;
+      color: #cbd5e1;
+      margin: 0 0 12px;
+    }
+
+    #sto-glass-2026 .sg-vis-meta {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      font-size: 12.5px;
+    }
+
+    #sto-glass-2026 .sg-vis-meta strong {
+      color: var(--lime);
+      font-weight: 800;
+    }
+
+    /* Sections Common */
+    #sto-glass-2026 .sg-section {
+      padding: 64px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    #sto-glass-2026 .sg-section-dark {
+      background: var(--navy);
+      color: #ffffff;
+      border-bottom-color: rgba(255, 255, 255, 0.1);
+    }
+
+    #sto-glass-2026 .sg-section-head {
+      max-width: 720px;
+      margin-bottom: 36px;
+    }
+
+    #sto-glass-2026 .sg-h2 {
+      margin: 0 0 12px;
+      font-size: clamp(26px, 3.2vw, 38px);
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      line-height: 1.1;
+    }
+
+    #sto-glass-2026 .sg-sublead {
+      font-size: 16px;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    #sto-glass-2026 .sg-section-dark .sg-sublead {
+      color: #b9c5d9;
+    }
+
+    /* 3-Card Damage Grid */
+    #sto-glass-2026 .sg-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    #sto-glass-2026 .sg-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    #sto-glass-2026 .sg-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+    }
+
+    #sto-glass-2026 .sg-card-num {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--electric);
+      margin-bottom: 10px;
+    }
+
+    #sto-glass-2026 .sg-card h3 {
+      margin: 0 0 10px;
+      font-size: 20px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      color: var(--navy);
+    }
+
+    #sto-glass-2026 .sg-card p {
+      margin: 0 0 16px;
+      font-size: 14.5px;
+      color: #3f4b61;
+    }
+
+    #sto-glass-2026 .sg-card-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      font-size: 13.5px;
+      color: var(--navy);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+    }
+
+    #sto-glass-2026 .sg-card-list li::before {
+      content: "✓ ";
+      color: var(--wa);
+      font-weight: 900;
+    }
+
+    #sto-glass-2026 .sg-card-warn {
+      background: #fffcf5;
+      border-color: #f3dfb6;
+    }
+
+    #sto-glass-2026 .sg-card-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 16px;
+      font-weight: 800;
+      font-size: 14px;
+      color: var(--electric);
+    }
+
+    #sto-glass-2026 .sg-card-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Pricing Table */
+    #sto-glass-2026 .sg-price-wrap {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+
+    #sto-glass-2026 .sg-price-row {
+      display: grid;
+      grid-template-columns: 1.4fr 1.6fr 0.8fr;
+      gap: 16px;
+      align-items: center;
+      padding: 20px 26px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    #sto-glass-2026 .sg-price-row:last-child {
+      border-bottom: none;
+    }
+
+    #sto-glass-2026 .sg-price-row.sg-price-head {
+      background: var(--navy);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 14px 26px;
+    }
+
+    #sto-glass-2026 .sg-price-title {
+      font-weight: 800;
+      font-size: 16px;
+      color: var(--navy);
+    }
+
+    #sto-glass-2026 .sg-price-desc {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    #sto-glass-2026 .sg-price-val {
+      font-size: 18px;
+      font-weight: 900;
+      color: var(--electric);
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    /* Photo Assessment + Interactive WhatsApp Builder */
+    #sto-glass-2026 .sg-photo-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    #sto-glass-2026 .sg-step-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    #sto-glass-2026 .sg-step-item {
+      display: flex;
+      gap: 16px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: var(--radius-md);
+      padding: 18px;
+    }
+
+    #sto-glass-2026 .sg-step-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--lime);
+      color: var(--navy);
+      font-weight: 900;
+      font-size: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    #sto-glass-2026 .sg-step-item h3 {
+      margin: 0 0 4px;
+      font-size: 16px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    #sto-glass-2026 .sg-step-item p {
+      margin: 0;
+      font-size: 14px;
+      color: #cbd5e1;
+    }
+
+    #sto-glass-2026 .sg-wa-card {
+      background: var(--surface);
+      color: var(--ink);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow-md);
+    }
+
+    #sto-glass-2026 .sg-wa-card h3 {
+      margin: 0 0 8px;
+      font-size: 22px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+    }
+
+    #sto-glass-2026 .sg-form-group {
+      margin-bottom: 14px;
+    }
+
+    #sto-glass-2026 .sg-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    #sto-glass-2026 .sg-input,
+    #sto-glass-2026 .sg-select {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1.5px solid var(--line);
+      background: var(--bg);
+      font-family: inherit;
+      font-size: 14.5px;
+      color: var(--navy);
+      outline: none;
+      transition: border-color 0.16s ease;
+    }
+
+    #sto-glass-2026 .sg-input:focus,
+    #sto-glass-2026 .sg-select:focus {
+      border-color: var(--electric);
+    }
+
+    /* 4-Step Process */
+    #sto-glass-2026 .sg-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    #sto-glass-2026 .sg-proc-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 22px;
+    }
+
+    #sto-glass-2026 .sg-proc-num {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 900;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: var(--surface-soft);
+      color: var(--navy);
+      margin-bottom: 12px;
+    }
+
+    #sto-glass-2026 .sg-proc-card h3 {
+      margin: 0 0 8px;
+      font-size: 17px;
+      font-weight: 800;
+    }
+
+    #sto-glass-2026 .sg-proc-card p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    /* Driver Tips Banner */
+    #sto-glass-2026 .sg-tips-box {
+      margin-top: 32px;
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      border-left: 5px solid var(--electric);
+      border-radius: var(--radius-md);
+      padding: 22px 24px;
+    }
+
+    #sto-glass-2026 .sg-tips-box h3 {
+      margin: 0 0 10px;
+      font-size: 18px;
+      font-weight: 900;
+    }
+
+    #sto-glass-2026 .sg-tips-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px 24px;
+      font-size: 14px;
+      color: #2f3b52;
+    }
+
+    /* FAQ Accordion */
+    #sto-glass-2026 .sg-faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-width: 900px;
+    }
+
+    #sto-glass-2026 details.sg-faq {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 18px 22px;
+      transition: border-color 0.16s ease;
+    }
+
+    #sto-glass-2026 details.sg-faq[open] {
+      border-color: var(--electric);
+      box-shadow: var(--shadow-sm);
+    }
+
+    #sto-glass-2026 details.sg-faq summary {
+      font-size: 16.5px;
+      font-weight: 800;
+      color: var(--navy);
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    #sto-glass-2026 details.sg-faq summary::-webkit-details-marker {
+      display: none;
+    }
+
+    #sto-glass-2026 details.sg-faq summary::after {
+      content: "+";
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--electric);
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    #sto-glass-2026 details.sg-faq[open] summary::after {
+      content: "−";
+    }
+
+    #sto-glass-2026 .sg-faq-body {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+      font-size: 14.5px;
+      color: #3f4b61;
+    }
+
+    /* Interlinking */
+    #sto-glass-2026 .sg-links-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    #sto-glass-2026 .sg-service-link {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-weight: 700;
+      font-size: 14.5px;
+      transition: border-color 0.16s ease, transform 0.16s ease;
+    }
+
+    #sto-glass-2026 .sg-service-link:hover {
+      border-color: var(--electric);
+      transform: translateY(-2px);
+      color: var(--electric);
+    }
+
+    /* Footer */
+    #sto-glass-2026 .sg-footer {
+      background: var(--navy-deep);
+      color: #cbd5e1;
+      padding: 44px 0 88px;
+      font-size: 13.5px;
+    }
+
+    #sto-glass-2026 .sg-footer-grid {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+      padding-bottom: 24px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    #sto-glass-2026 .sg-footer-brand {
+      font-size: 18px;
+      font-weight: 900;
+      color: #ffffff;
+      margin-bottom: 6px;
+    }
+
+    #sto-glass-2026 .sg-footer-copy {
+      padding-top: 18px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 12.5px;
+      color: #8896ad;
+    }
+
+    /* Mobile Sticky Bar */
+    #sto-glass-2026 .sg-sticky-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 80;
+      background: rgba(16, 26, 45, 0.96);
+      backdrop-filter: blur(8px);
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 10px 14px;
+      display: none;
+      gap: 10px;
+    }
+
+    #sto-glass-2026 .sg-sticky-bar a {
+      flex: 1;
+    }
+
+    /* Quiz Section */
+    #sto-glass-2026 .sg-quiz-card {
+      background: var(--surface);
+      border: 1.5px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 30px;
+      box-shadow: var(--shadow-md);
+      max-width: 880px;
+    }
+
+    #sto-glass-2026 .sg-quiz-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    #sto-glass-2026 .sg-quiz-step-label {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--electric);
+    }
+
+    #sto-glass-2026 .sg-quiz-progress-wrap {
+      width: 100%;
+      height: 8px;
+      background: var(--surface-soft);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 24px;
+    }
+
+    #sto-glass-2026 .sg-quiz-progress-bar {
+      height: 100%;
+      width: 25%;
+      background: linear-gradient(90deg, var(--electric), #4f7cff);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    #sto-glass-2026 .sg-quiz-q {
+      margin: 0 0 18px;
+      font-size: 22px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      color: var(--navy);
+    }
+
+    #sto-glass-2026 .sg-quiz-options {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    #sto-glass-2026 .sg-quiz-opt {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 4px;
+      padding: 16px 18px;
+      background: var(--bg);
+      border: 1.5px solid var(--line);
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      text-align: left;
+      font-family: inherit;
+      transition: all 0.16s ease;
+    }
+
+    #sto-glass-2026 .sg-quiz-opt:hover {
+      border-color: var(--electric);
+      background: #ffffff;
+      transform: translateY(-1px);
+    }
+
+    #sto-glass-2026 .sg-quiz-opt.is-selected {
+      border-color: var(--electric);
+      background: #eef3ff;
+      box-shadow: 0 4px 14px rgba(41, 85, 252, 0.12);
+    }
+
+    #sto-glass-2026 .sg-quiz-opt-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    #sto-glass-2026 .sg-quiz-opt-sub {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    #sto-glass-2026 .sg-quiz-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+    }
+
+    #sto-glass-2026 .sg-quiz-result {
+      background: var(--navy);
+      color: #ffffff;
+      border-radius: var(--radius-md);
+      padding: 24px;
+    }
+
+    #sto-glass-2026 .sg-quiz-result-badge {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--lime);
+      color: var(--navy);
+      font-size: 12px;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    #sto-glass-2026 .sg-quiz-result-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin: 16px 0 20px;
+      padding: 14px 16px;
+      background: rgba(255, 255, 255, 0.07);
+      border-radius: 12px;
+    }
+
+    #sto-glass-2026 .sg-quiz-result-grid span {
+      display: block;
+      font-size: 12px;
+      color: #b9c5d9;
+    }
+
+    #sto-glass-2026 .sg-quiz-result-grid strong {
+      font-size: 20px;
+      font-weight: 900;
+      color: var(--lime);
+    }
+
+    /* Responsive */
+    @media (max-width: 980px) {
+      #sto-glass-2026 .sg-nav,
+      #sto-glass-2026 .sg-phone-link {
+        display: none;
+      }
+
+      #sto-glass-2026 .sg-hero-grid,
+      #sto-glass-2026 .sg-photo-grid,
+      #sto-glass-2026 .sg-grid-3,
+      #sto-glass-2026 .sg-links-grid {
+        grid-template-columns: 1fr;
+      }
+
+      #sto-glass-2026 .sg-grid-4 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      #sto-glass-2026 .sg-grid-4,
+      #sto-glass-2026 .sg-tips-grid,
+      #sto-glass-2026 .sg-hero-metrics,
+      #sto-glass-2026 .sg-quiz-options,
+      #sto-glass-2026 .sg-quiz-result-grid {
+        grid-template-columns: 1fr;
+      }
+
+      #sto-glass-2026 .sg-price-row {
+        grid-template-columns: 1fr;
+        gap: 6px;
+        padding: 16px 18px;
+      }
+
+      #sto-glass-2026 .sg-price-row.sg-price-head {
+        display: none;
+      }
+
+      #sto-glass-2026 .sg-price-val {
+        text-align: left;
+      }
+
+      #sto-glass-2026 .sg-sticky-bar {
+        display: flex;
+      }
+    }
