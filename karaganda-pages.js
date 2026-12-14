@@ -667,17 +667,8 @@
           '</div>' +
           '<div class="sk-hero-card">' +
             '<span class="sk-hero-card-tag">STO-SERVICE · КАРАГАНДА</span>' +
-            '<div class="sk-photo-frame">' +
-              '<svg viewBox="0 0 280 110" width="100%" height="105" role="img" aria-label="Схема автосервиса ключей и замков">' +
-                '<rect x="24" y="20" width="66" height="70" rx="14" fill="#1e3557" stroke="#c5ff46" stroke-width="2" />' +
-                '<circle cx="57" cy="46" r="10" fill="none" stroke="#c5ff46" stroke-width="2" />' +
-                '<rect x="44" y="64" width="26" height="14" rx="4" fill="#2955fc" />' +
-                '<rect x="112" y="25" width="62" height="62" rx="12" fill="#1e3557" stroke="#94a3b8" stroke-width="2" />' +
-                '<circle cx="143" cy="56" r="14" fill="none" stroke="#c5ff46" stroke-width="2" />' +
-                '<rect x="196" y="25" width="60" height="62" rx="12" fill="#1e3557" stroke="#64748b" stroke-width="2" />' +
-                '<path d="M226 12 L226 30" stroke="#e2e8f0" stroke-width="4" stroke-linecap="round" />' +
-              '</svg>' +
-              '<div class="sk-photo-caption">Слот под оптимизированное фото <code>.webp</code> (без конфиденциальных кодов).</div>' +
+            '<div class="sk-photo-frame" style="padding:0;overflow:hidden;border:1px solid rgba(197,255,70,0.35);">' +
+              '<img src="https://jonik777606-web.github.io/stoservice/' + esc(pageKey) + '.jpg?v=1" alt="' + esc(cfg.h1) + '" loading="eager" style="width:100%;height:auto;display:block;object-fit:cover;aspect-ratio:16/9;" />' +
             '</div>' +
             '<div class="sk-lost-note">' + cfg.noteHtml + '</div>' +
           '</div>' +
