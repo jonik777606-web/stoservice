@@ -1,0 +1,711 @@
+/* =========================================================
+   STO-SERVICE.KZ · Рулевые рейки Астана (стиль /reiki-astana)
+   Графит #17191d / #22252b + коралл #ff8562 / #b23f1c + #0e7a40
+   ========================================================= */
+#sto-reiki-app {
+  --ink: #17191d;
+  --ink-2: #22252b;
+  --paper: #ffffff;
+  --alt: #f1f1f3;
+  --warm: #fff3ee;
+  --line: #d9dae0;
+  --dark-line: #383c44;
+  --muted: #4a4e57;
+  --soft: #d6d8dd;
+  --dim: #b9bcc4;
+  --coral: #ff8562;
+  --coral-d: #b23f1c;
+  --wa: #0e7a40;
+  --r: 16px;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--ink);
+  background: var(--paper);
+  -webkit-font-smoothing: antialiased;
+  box-sizing: border-box;
+}
+
+#sto-reiki-app *,
+#sto-reiki-app *::before,
+#sto-reiki-app *::after {
+  box-sizing: border-box;
+}
+
+#sto-reiki-app a {
+  color: inherit;
+  text-decoration: none;
+}
+
+#sto-reiki-app .w {
+  width: min(1160px, calc(100% - 32px));
+  margin: 0 auto;
+}
+
+/* Breadcrumbs */
+#sto-reiki-app .bc {
+  background: var(--ink);
+  border-bottom: 1px solid #30343b;
+  color: var(--dim);
+  font-size: 14px;
+  padding: 12px 0;
+}
+
+#sto-reiki-app .bc-inner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+#sto-reiki-app .bc a:hover {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+#sto-reiki-app .bc .cur {
+  color: #f1f2f4;
+  font-weight: 600;
+}
+
+/* Sections */
+#sto-reiki-app .sec {
+  padding: clamp(38px, 6vw, 72px) 0;
+  background: var(--paper);
+  scroll-margin-top: 56px;
+}
+
+#sto-reiki-app .sec.alt {
+  background: var(--alt);
+}
+
+#sto-reiki-app .sec.warm {
+  background: var(--warm);
+  border-top: 1px solid #f2dccb;
+  border-bottom: 1px solid #f2dccb;
+}
+
+#sto-reiki-app .sec.dark {
+  background: var(--ink);
+  color: #f1f2f4;
+}
+
+#sto-reiki-app .sec.dark.hero {
+  background: radial-gradient(110% 90% at 90% 0, #2c3037 0, #17191d 62%);
+  padding: clamp(32px, 5vw, 60px) 0 clamp(38px, 5.5vw, 68px);
+}
+
+#sto-reiki-app .sec.dark.final {
+  border-top: 4px solid var(--coral);
+}
+
+/* Typography */
+#sto-reiki-app .tag {
+  display: inline-block;
+  font-size: 13px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--coral-d);
+  margin-bottom: 8px;
+}
+
+#sto-reiki-app .dark .tag {
+  color: var(--coral);
+}
+
+#sto-reiki-app h1 {
+  margin: 0 0 10px;
+  font-size: clamp(31px, 4.6vw, 54px);
+  line-height: 1.06;
+  letter-spacing: -0.025em;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+#sto-reiki-app .h1sub {
+  margin: 0 0 14px;
+  font-size: clamp(18px, 2vw, 22px);
+  font-weight: 750;
+  color: var(--coral);
+}
+
+#sto-reiki-app h2 {
+  margin: 0 0 12px;
+  font-size: clamp(25px, 3.5vw, 38px);
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  font-weight: 800;
+}
+
+#sto-reiki-app .dark h2 {
+  color: #ffffff;
+}
+
+#sto-reiki-app h3 {
+  margin: 0 0 8px;
+  font-size: 18px;
+  line-height: 1.25;
+  font-weight: 750;
+}
+
+#sto-reiki-app .lead {
+  font-size: clamp(16px, 1.7vw, 18.5px);
+  max-width: 62ch;
+  color: var(--soft);
+  margin: 0 0 20px;
+}
+
+#sto-reiki-app .sub {
+  max-width: 70ch;
+  color: var(--muted);
+  margin: 0 0 26px;
+}
+
+#sto-reiki-app .dark .sub {
+  color: var(--dim);
+}
+
+/* Checkmarks */
+#sto-reiki-app ul.ticks {
+  list-style: none;
+  margin: 0 0 24px;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 18px;
+}
+
+#sto-reiki-app ul.ticks li {
+  position: relative;
+  padding-left: 24px;
+  font-size: 15px;
+  color: #33363d;
+}
+
+#sto-reiki-app .dark ul.ticks li {
+  color: var(--soft);
+}
+
+#sto-reiki-app ul.ticks li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 7px;
+  width: 12px;
+  height: 7px;
+  border-left: 2.5px solid var(--coral-d);
+  border-bottom: 2.5px solid var(--coral-d);
+  transform: rotate(-45deg);
+}
+
+#sto-reiki-app .dark ul.ticks li::before {
+  border-color: var(--coral);
+}
+
+/* Buttons */
+#sto-reiki-app .cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+#sto-reiki-app .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 50px;
+  padding: 12px 22px;
+  border-radius: 12px;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1.15;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: filter 0.15s ease, transform 0.15s ease;
+  text-align: center;
+}
+
+#sto-reiki-app .btn:hover {
+  filter: brightness(1.07);
+}
+
+#sto-reiki-app .btn:active {
+  transform: translateY(1px);
+}
+
+#sto-reiki-app .btn-call {
+  background: var(--coral);
+  color: #121212;
+}
+
+#sto-reiki-app .btn-wa {
+  background: var(--wa);
+  color: #ffffff;
+}
+
+#sto-reiki-app .btn-ghost {
+  background: transparent;
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.72);
+}
+
+#sto-reiki-app .btn-sm {
+  min-height: 42px;
+  padding: 9px 16px;
+  font-size: 14px;
+}
+
+/* Hero Grid & Aside */
+#sto-reiki-app .hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.32fr) minmax(0, 0.68fr);
+  gap: 28px;
+  align-items: start;
+}
+
+#sto-reiki-app aside.addr {
+  background: var(--ink-2);
+  border: 1px solid var(--dark-line);
+  border-radius: 18px;
+  padding: 20px;
+}
+
+#sto-reiki-app .hphone {
+  display: block;
+  font-size: clamp(24px, 2.8vw, 30px);
+  font-weight: 850;
+  color: #ffffff;
+  margin: 4px 0 8px;
+  line-height: 1.15;
+}
+
+#sto-reiki-app .hphone:hover {
+  color: var(--coral);
+}
+
+#sto-reiki-app .adr {
+  font-size: 14px;
+  color: var(--soft);
+  margin: 0 0 12px;
+}
+
+#sto-reiki-app .parent-back {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: rgba(255, 133, 98, 0.10);
+  border-left: 4px solid var(--coral);
+  font-size: 13.5px;
+  color: #f1f2f4;
+}
+
+#sto-reiki-app .parent-back a {
+  color: var(--coral);
+  font-weight: 800;
+  text-decoration: underline;
+}
+
+/* Sticky Anchor Nav */
+#sto-reiki-app nav.anch {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid var(--line);
+}
+
+#sto-reiki-app .anch-inner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 10px 0;
+  scrollbar-width: none;
+}
+
+#sto-reiki-app .anch-inner::-webkit-scrollbar {
+  display: none;
+}
+
+#sto-reiki-app nav.anch a {
+  display: inline-block;
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 650;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+#sto-reiki-app nav.anch a:hover {
+  background: var(--alt);
+}
+
+/* Grids & Cards */
+#sto-reiki-app .grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr));
+  gap: 14px;
+}
+
+#sto-reiki-app .grid.g2 {
+  grid-template-columns: repeat(auto-fill, minmax(min(340px, 100%), 1fr));
+}
+
+#sto-reiki-app .card {
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  padding: 18px 20px;
+}
+
+#sto-reiki-app .card.sit {
+  border-left: 4px solid var(--coral);
+}
+
+#sto-reiki-app .card p {
+  margin: 0;
+  font-size: 14.5px;
+  color: var(--muted);
+}
+
+#sto-reiki-app a.card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+#sto-reiki-app a.card:hover {
+  transform: translateY(-2px);
+  border-color: var(--coral);
+}
+
+#sto-reiki-app a.card .more {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--coral-d);
+}
+
+/* Numbered Steps */
+#sto-reiki-app ol.steps {
+  list-style: none;
+  counter-reset: st;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr));
+  gap: 14px;
+}
+
+#sto-reiki-app ol.steps li {
+  counter-increment: st;
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  padding: 18px 18px 18px 62px;
+  position: relative;
+}
+
+#sto-reiki-app ol.steps li::before {
+  content: counter(st);
+  position: absolute;
+  left: 16px;
+  top: 18px;
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  background: var(--coral);
+  color: #121212;
+  font-weight: 800;
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#sto-reiki-app ol.steps li p {
+  margin: 4px 0 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+/* Tables */
+#sto-reiki-app .tbl-wrap {
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  overflow-x: auto;
+}
+
+#sto-reiki-app table.tbl {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+  text-align: left;
+}
+
+#sto-reiki-app table.tbl th {
+  background: var(--ink);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 13px 16px;
+}
+
+#sto-reiki-app table.tbl td {
+  padding: 13px 16px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+
+#sto-reiki-app table.tbl tr:last-child td {
+  border-bottom: none;
+}
+
+#sto-reiki-app .hot {
+  font-weight: 800;
+  color: var(--coral-d);
+  white-space: nowrap;
+}
+
+/* Quiz Calculator */
+#sto-reiki-app .req {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: 28px;
+  align-items: start;
+}
+
+#sto-reiki-app .quiz-box {
+  background: var(--ink-2);
+  border: 1px solid var(--dark-line);
+  border-radius: 18px;
+  padding: 22px;
+}
+
+#sto-reiki-app .quiz-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+#sto-reiki-app .quiz-step {
+  font-size: 12.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--coral);
+}
+
+#sto-reiki-app .quiz-bar-wrap {
+  width: 100%;
+  height: 7px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 999px;
+  overflow: hidden;
+  margin-bottom: 18px;
+}
+
+#sto-reiki-app .quiz-bar {
+  height: 100%;
+  width: 25%;
+  background: var(--coral);
+  border-radius: 999px;
+  transition: width 0.25s ease;
+}
+
+#sto-reiki-app .quiz-q {
+  margin: 0 0 14px;
+  font-size: 19px;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+#sto-reiki-app .quiz-opts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+#sto-reiki-app .quiz-opt {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 13px 14px;
+  background: var(--ink);
+  border: 1.5px solid var(--dark-line);
+  border-radius: 12px;
+  cursor: pointer;
+  text-align: left;
+  font-family: inherit;
+}
+
+#sto-reiki-app .quiz-opt:hover {
+  border-color: var(--coral);
+}
+
+#sto-reiki-app .quiz-opt.is-selected {
+  border-color: var(--coral);
+  background: rgba(255, 133, 98, 0.14);
+}
+
+#sto-reiki-app .quiz-opt-t {
+  font-size: 14.5px;
+  font-weight: 750;
+  color: #ffffff;
+}
+
+#sto-reiki-app .quiz-opt-s {
+  font-size: 12.5px;
+  color: var(--dim);
+}
+
+#sto-reiki-app .quiz-input {
+  width: 100%;
+  min-height: 48px;
+  padding: 11px 14px;
+  border-radius: 10px;
+  border: 1px solid #9fb09a;
+  background: #f8faf5;
+  font-family: inherit;
+  font-size: 15px;
+  color: var(--ink);
+  margin-bottom: 18px;
+}
+
+#sto-reiki-app .quiz-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 14px;
+  border-top: 1px solid var(--dark-line);
+}
+
+/* FAQ */
+#sto-reiki-app .faq {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 900px;
+}
+
+#sto-reiki-app .faq details {
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 16px 18px;
+}
+
+#sto-reiki-app .faq summary {
+  font-size: 16px;
+  font-weight: 750;
+  color: var(--ink);
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+#sto-reiki-app .faq summary::-webkit-details-marker {
+  display: none;
+}
+
+#sto-reiki-app .faq summary::after {
+  content: "+";
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--coral-d);
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+#sto-reiki-app .faq details[open] summary::after {
+  content: "–";
+}
+
+#sto-reiki-app .faq .ans {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  font-size: 14.5px;
+  color: #2f3a36;
+}
+
+/* Sticky Mobile Dock */
+#sto-reiki-app .sto-dock {
+  display: none;
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 80;
+  background: rgba(23, 25, 29, 0.96);
+  backdrop-filter: blur(6px);
+  border-top: 1px solid var(--dark-line);
+  padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+#sto-reiki-app .sto-dock a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 50px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 800;
+  text-align: center;
+}
+
+#sto-reiki-app .sto-dock .d-call {
+  background: var(--coral);
+  color: #121212;
+}
+
+#sto-reiki-app .sto-dock .d-wa {
+  background: var(--wa);
+  color: #ffffff;
+}
+
+#sto-reiki-app .sto-dock .d-req {
+  background: #f1f2f4;
+  color: var(--ink);
+}
+
+@media (max-width: 900px) {
+  #sto-reiki-app .hero-grid,
+  #sto-reiki-app .req {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 760px) {
+  #sto-reiki-app ul.ticks,
+  #sto-reiki-app .quiz-opts {
+    grid-template-columns: 1fr;
+  }
+
+  #sto-reiki-app .sto-dock {
+    display: grid;
+  }
+
+  #sto-reiki-app .sec.dark.final {
+    padding-bottom: 92px;
+  }
+}
