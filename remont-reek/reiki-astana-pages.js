@@ -929,8 +929,74 @@
     }
   };
 
+  var HERO_IMG = 'https://static.tildacdn.pro/tila3139-6239-4534-a334-343038373939/rulevaya-reyka-hero.webp';
+  var PAGE_URL = 'https://sto-service.kz/reiki-astana/' + pageKey;
+
   var cfg = SERVICES[pageKey] || SERVICES['diagnostika-rulevoy-reyki'];
   var KEYS = Object.keys(SERVICES);
+
+  // Inject og:image & JSON-LD if not already present statically
+  if (document.head) {
+    if (!document.head.querySelector('meta[property="og:image"]')) {
+      var ogImg = document.createElement('meta');
+      ogImg.setAttribute('property', 'og:image');
+      ogImg.setAttribute('content', HERO_IMG);
+      document.head.appendChild(ogImg);
+    }
+    if (!document.getElementById('sto-reiki-jsonld') && !document.head.querySelector('script[type="application/ld+json"]')) {
+      var ld = document.createElement('script');
+      ld.id = 'sto-reiki-jsonld';
+      ld.type = 'application/ld+json';
+      ld.textContent = JSON.stringify({
+        '@context': 'https://schema.org',
+        '@graph': [
+          {
+            '@type': 'AutoRepair',
+            '@id': 'https://sto-service.kz/reiki-astana#organization',
+            'name': 'STO-SERVICE — Ремонт рулевых реек в Астане',
+            'url': PARENT_URL,
+            'telephone': PHONE_RAW,
+            'address': {
+              '@type': 'PostalAddress',
+              'streetAddress': 'ул. Жаханша Сейдалина, 11а',
+              'addressLocality': 'Астана',
+              'addressCountry': 'KZ'
+            },
+            'areaServed': { '@type': 'City', 'name': 'Астана' }
+          },
+          {
+            '@type': 'Service',
+            '@id': PAGE_URL + '#service',
+            'name': cfg.h1,
+            'serviceType': cfg.group + ' — ремонт рулевых реек',
+            'provider': { '@id': 'https://sto-service.kz/reiki-astana#organization' },
+            'areaServed': { '@type': 'City', 'name': 'Астана' },
+            'description': cfg.lead,
+            'url': PAGE_URL
+          },
+          {
+            '@type': 'BreadcrumbList',
+            'itemListElement': [
+              { '@type': 'ListItem', 'position': 1, 'name': 'Главная', 'item': 'https://sto-service.kz/' },
+              { '@type': 'ListItem', 'position': 2, 'name': 'Ремонт рулевых реек в Астане', 'item': PARENT_URL },
+              { '@type': 'ListItem', 'position': 3, 'name': cfg.h1, 'item': PAGE_URL }
+            ]
+          },
+          {
+            '@type': 'FAQPage',
+            'mainEntity': cfg.faqs.map(function (f) {
+              return {
+                '@type': 'Question',
+                'name': f[0],
+                'acceptedAnswer': { '@type': 'Answer', 'text': f[1] }
+              };
+            })
+          }
+        ]
+      });
+      document.head.appendChild(ld);
+    }
+  }
 
   function esc(str) {
     return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -970,6 +1036,10 @@
         '</div>' +
       '</div>' +
       '<aside class="addr">' +
+        '<figure class="ph">' +
+          '<img src="' + HERO_IMG + '" alt="' + esc(cfg.h1) + '" loading="eager" />' +
+          '<figcaption>' + esc(cfg.h1) + ' · ул. Жаханша Сейдалина, 11а</figcaption>' +
+        '</figure>' +
         '<span class="tag">Запись на СТО в Астане</span>' +
         '<a href="tel:' + PHONE_RAW + '" class="hphone">' + PHONE_FMT + '</a>' +
         '<p class="adr"><strong>' + ADDRESS + '</strong><br />Мастер Рома: <a href="tel:' + PHONE_SEC_RAW + '" style="color:var(--coral);font-weight:700;">' + PHONE_SEC_FMT + '</a><br />Перед приездом позвоните и согласуйте время.</p>' +
