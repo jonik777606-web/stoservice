@@ -620,83 +620,89 @@
     return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   }
 
+  var iconSvg = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>';
+
   var otherLinksHtml = ALL_PAGES.filter(function (p) { return p.key !== pageKey; }).map(function (p) {
-    return '<a href="' + p.url + '" class="sk-card" style="display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:800;font-size:14.5px;">' +
-      '<span>' + esc(p.title) + '</span><span style="color:var(--electric);">↗</span></a>';
+    return '<a href="' + p.url + '" class="card">' +
+      '<div class="card-head"><div class="ico">' + iconSvg + '</div><h3>' + esc(p.title) + '</h3></div>' +
+      '<span class="more">Подробнее →</span></a>';
   }).join('');
 
   var html =
-    '<div class="sk-topbar"><div class="sk-container sk-topbar-inner">' +
-      '<div>' + esc(cfg.topbar) + '</div>' +
-      '<div><span class="sk-dot"></span>' + esc(cfg.topbarRight) + '</div>' +
+    '<div id="stoBreadcrumbsBar" class="bc"><div class="w bc-inner">' +
+      '<a href="https://sto-service.kz/">Главная</a><span>›</span><span>Караганда</span><span>›</span><span class="cur">' + esc(cfg.breadcrumb) + '</span>' +
     '</div></div>' +
-    '<header class="sk-header"><div class="sk-container sk-header-inner">' +
-      '<a href="https://sto-service.kz/" class="sk-brand">' +
-        '<div class="sk-logo-mark" aria-hidden="true"><span></span><span></span><span></span></div>' +
-        '<div><span class="sk-brand-title">STO/SERVICE</span><span class="sk-brand-sub">' + esc(cfg.subBrand) + '</span></div>' +
-      '</a>' +
-      '<nav class="sk-nav">' +
-        '<a href="#services">Услуги</a><a href="#quiz-key">Калькулятор</a><a href="#seo-details">Подробности</a>' +
-        '<a href="#brands">Марки</a><a href="#prices">Стоимость</a><a href="#faq">FAQ</a>' +
-      '</nav>' +
-      '<div class="sk-header-actions">' +
-        '<a href="tel:' + PHONE_RAW + '" class="sk-phone-link">' + PHONE_FMT + '</a>' +
-        '<a href="#quiz-key" class="sk-btn sk-btn-lime sk-btn-sm">Рассчитать ↗</a>' +
+    '<section class="sec dark hero"><div class="w"><div class="hero-grid">' +
+      '<div>' +
+        '<span class="tag">' + esc(cfg.kicker) + '</span>' +
+        '<h1 id="sto-h1">' + esc(cfg.h1) + '</h1>' +
+        '<p class="subhead">' + esc(cfg.subhead) + '</p>' +
+        '<p class="lead">' + esc(cfg.lead) + '</p>' +
+        '<ul class="ticks hl">' +
+          cfg.adv.map(function (a) { return '<li>' + esc(a) + '</li>'; }).join('') +
+        '</ul>' +
+        '<div class="cta">' +
+          '<a href="tel:' + PHONE_RAW + '" class="btn btn-call">Позвонить: ' + PHONE_BTN + '</a>' +
+          '<a href="https://wa.me/' + PHONE_WA + '?text=' + encodeURIComponent('Здравствуйте! Интересует услуга: ' + cfg.h1) + '" target="_blank" rel="noopener" class="btn btn-wa">Написать в WhatsApp</a>' +
+          '<a href="#quiz-key" class="btn btn-ghost">' + esc(cfg.ctaMain) + ' ↓</a>' +
+        '</div>' +
       '</div>' +
-    '</div></header>' +
+      '<aside class="addr">' +
+        '<figure class="ph">' +
+          '<img src="https://jonik777606-web.github.io/stoservice/' + esc(pageKey) + '.jpg?v=1" alt="' + esc(cfg.h1) + '" loading="eager" />' +
+          '<figcaption>' + esc(cfg.h1) + ' · Караганда</figcaption>' +
+        '</figure>' +
+        '<span class="tag">Связаться с мастером</span>' +
+        '<a href="tel:' + PHONE_RAW + '" class="hphone">' + PHONE_FMT + '</a>' +
+        '<p class="adr">г. Караганда · Согласование стоимости до начала работ</p>' +
+        '<a href="https://wa.me/' + PHONE_WA + '?text=' + encodeURIComponent('Здравствуйте! Интересует услуга: ' + cfg.h1) + '" target="_blank" rel="noopener" class="btn btn-ghost" style="width:100%;">Узнать цену в WhatsApp ↗</a>' +
+        '<div class="lost-box">' + cfg.noteHtml + '</div>' +
+      '</aside>' +
+    '</div></div></section>' +
+    '<nav class="anch" aria-label="Навигация по разделам"><div class="w anch-inner">' +
+      '<a href="#services">Услуги</a>' +
+      '<a href="#quiz-key">Калькулятор</a>' +
+      '<a href="#seo-details">Подробности</a>' +
+      '<a href="#brands">Марки авто</a>' +
+      '<a href="#prices">Стоимость</a>' +
+      '<a href="#reviews">Отзывы</a>' +
+      '<a href="#faq">Частые вопросы</a>' +
+    '</div></nav>' +
     '<main>' +
-      '<div class="sk-container"><nav class="sk-breadcrumbs"><a href="https://sto-service.kz/">Главная</a><span>›</span><span>Караганда</span><span>›</span><span>' + esc(cfg.breadcrumb) + '</span></nav></div>' +
-      '<section class="sk-hero"><div class="sk-container">' +
-        '<div class="sk-trust-strip">' +
-          cfg.pills.map(function (p, i) { return '<span class="sk-pill' + (i === 0 ? ' sk-pill-accent' : '') + '">' + esc(p) + '</span>'; }).join('') +
-        '</div>' +
-        '<div class="sk-hero-grid">' +
-          '<div>' +
-            '<div class="sk-kicker">' + esc(cfg.kicker) + '</div>' +
-            '<h1 class="sk-h1"><span class="sk-h1-underline">' + esc(cfg.h1) + '</span></h1>' +
-            '<p class="sk-subhead">' + esc(cfg.subhead) + '</p>' +
-            '<p class="sk-lead">' + esc(cfg.lead) + '</p>' +
-            '<div class="sk-hero-ctas">' +
-              '<a href="#quiz-key" class="sk-btn sk-btn-lime">' + esc(cfg.ctaMain) + ' ↓</a>' +
-              '<a href="https://wa.me/' + PHONE_WA + '?text=' + encodeURIComponent('Здравствуйте! Интересует услуга: ' + cfg.h1) + '" target="_blank" rel="noopener" class="sk-btn sk-btn-wa">Написать в WhatsApp ↗</a>' +
-              '<a href="tel:' + PHONE_RAW + '" class="sk-btn sk-btn-navy">Позвонить: ' + PHONE_BTN + ' ↗</a>' +
-            '</div>' +
-            '<div class="sk-adv-grid">' +
-              cfg.adv.map(function (a) { return '<div class="sk-adv-item">' + esc(a) + '</div>'; }).join('') +
-            '</div>' +
-          '</div>' +
-          '<div class="sk-hero-card">' +
-            '<span class="sk-hero-card-tag">STO-SERVICE · КАРАГАНДА</span>' +
-            '<div class="sk-photo-frame" style="padding:0;overflow:hidden;border:1px solid rgba(197,255,70,0.35);">' +
-              '<img src="https://jonik777606-web.github.io/stoservice/' + esc(pageKey) + '.jpg?v=1" alt="' + esc(cfg.h1) + '" loading="eager" style="width:100%;height:auto;display:block;object-fit:cover;aspect-ratio:16/9;" />' +
-            '</div>' +
-            '<div class="sk-lost-note">' + cfg.noteHtml + '</div>' +
-          '</div>' +
-        '</div>' +
-      '</div></section>' +
-      '<section class="sk-section" id="quiz-key"><div class="sk-container">' +
-        '<div class="sk-section-head"><div class="sk-kicker">Экспресс-заявка · 4 шага</div><h2 class="sk-h2">' + esc(cfg.ctaMain) + '</h2><p class="sk-sublead">Ответьте на 4 вопроса — сформируем точную заявку мастеру в Караганде для согласования цены.</p></div>' +
-        '<div class="sk-quiz-card" id="sk-quiz-root">' +
-          '<div class="sk-quiz-top"><span class="sk-quiz-step-label" id="sk-quiz-step">Шаг 1 из 4</span><span style="font-size:13px;color:var(--muted);font-weight:700;" id="sk-quiz-pct">25%</span></div>' +
-          '<div class="sk-quiz-progress-wrap"><div class="sk-quiz-progress-bar" id="sk-quiz-bar"></div></div>' +
-          '<div id="sk-quiz-stage"></div>' +
-          '<div class="sk-quiz-nav" id="sk-quiz-nav"><button type="button" class="sk-btn sk-btn-outline sk-btn-sm" id="sk-quiz-prev" style="visibility:hidden;">← Назад</button><button type="button" class="sk-btn sk-btn-navy sk-btn-sm" id="sk-quiz-next">Далее →</button></div>' +
-        '</div>' +
-      '</div></section>' +
-      '<section class="sk-section" id="services"><div class="sk-container">' +
-        '<div class="sk-section-head"><div class="sk-kicker">Перечень работ</div><h2 class="sk-h2">' + esc(cfg.servicesTitle) + '</h2><p class="sk-sublead">' + esc(cfg.servicesSub) + '</p></div>' +
-        '<div class="sk-grid-3">' +
+      '<section class="sec" id="services"><div class="w">' +
+        '<span class="tag">Перечень работ</span>' +
+        '<h2>' + esc(cfg.servicesTitle) + '</h2>' +
+        '<p class="sub">' + esc(cfg.servicesSub) + '</p>' +
+        '<div class="grid">' +
           cfg.services.map(function (s) {
-            return '<article class="sk-card"><div class="sk-card-num">' + esc(s.tag) + '</div><h3>' + esc(s.title) + '</h3><p>' + esc(s.desc) + '</p></article>';
+            return '<article class="card sit"><span class="tag">' + esc(s.tag) + '</span><h3>' + esc(s.title) + '</h3><p>' + esc(s.desc) + '</p></article>';
           }).join('') +
         '</div>' +
       '</div></section>' +
-      '<section class="sk-section" id="seo-details"><div class="sk-container">' +
-        '<div class="sk-seo-stack">' +
-          cfg.seoBlocks.map(function (b) { return '<article class="sk-seo-block"><h2>' + esc(b.h) + '</h2><p>' + esc(b.p) + '</p></article>'; }).join('') +
+      '<section class="sec dark" id="quiz-key"><div class="w"><div class="req">' +
+        '<div>' +
+          '<span class="tag">Экспресс-расчёт · 4 шага</span>' +
+          '<h2>' + esc(cfg.ctaMain) + '</h2>' +
+          '<p class="sub">Ответьте на 4 коротких вопроса — мы сформируем точную заявку мастеру в Караганде для согласования стоимости и времени работы.</p>' +
+          '<div style="margin-top:18px;">' +
+            '<span class="tag" style="margin-bottom:4px;">Или позвоните напрямую</span>' +
+            '<a href="tel:' + PHONE_RAW + '" class="hphone" style="color:var(--coral);">' + PHONE_FMT + '</a>' +
+          '</div>' +
         '</div>' +
-        '<div class="sk-section-head" style="margin-bottom:20px;"><h2 class="sk-h2">' + esc(cfg.tableTitle) + '</h2><p class="sk-sublead">' + esc(cfg.tableSub) + '</p></div>' +
-        '<div class="sk-table-wrap"><table class="sk-table"><thead><tr>' +
+        '<div class="quiz-box" id="sk-quiz-root">' +
+          '<div class="quiz-top"><span class="quiz-step" id="sk-quiz-step">Шаг 1 из 4</span><span style="font-size:13px;color:#aeb2ba;font-weight:700;" id="sk-quiz-pct">25%</span></div>' +
+          '<div class="quiz-bar-wrap"><div class="quiz-bar" id="sk-quiz-bar"></div></div>' +
+          '<div id="sk-quiz-stage"></div>' +
+          '<div class="quiz-nav" id="sk-quiz-nav"><button type="button" class="btn btn-ghost btn-sm" id="sk-quiz-prev" style="visibility:hidden;">← Назад</button><button type="button" class="btn btn-call btn-sm" id="sk-quiz-next">Далее →</button></div>' +
+        '</div>' +
+      '</div></div></section>' +
+      '<section class="sec alt" id="seo-details"><div class="w">' +
+        '<div class="grid g2" style="margin-bottom:32px;">' +
+          cfg.seoBlocks.map(function (b) { return '<article class="card"><h2>' + esc(b.h) + '</h2><p>' + esc(b.p) + '</p></article>'; }).join('') +
+        '</div>' +
+        '<h2>' + esc(cfg.tableTitle) + '</h2>' +
+        '<p class="sub">' + esc(cfg.tableSub) + '</p>' +
+        '<div class="tbl-wrap"><table class="tbl"><thead><tr>' +
           cfg.tableHeaders.map(function (th) { return '<th>' + esc(th) + '</th>'; }).join('') +
         '</tr></thead><tbody>' +
           cfg.tableRows.map(function (row) {
@@ -704,48 +710,62 @@
           }).join('') +
         '</tbody></table></div>' +
       '</div></section>' +
-      '<section class="sk-section" id="brands"><div class="sk-container">' +
-        '<div class="sk-section-head"><div class="sk-kicker">Марки автомобилей</div><h2 class="sk-h2">С какими автомобилями работаем в Караганде</h2><p class="sk-sublead">Поддержка конкретной модели, года выпуска и поколения иммобилайзера уточняется при обращении.</p></div>' +
-        '<div class="sk-grid-3">' +
-          BRANDS.map(function (b) { return '<div class="sk-card"><h3>' + esc(b.name) + '</h3><p>' + esc(b.desc) + '</p></div>'; }).join('') +
+      '<section class="sec" id="brands"><div class="w">' +
+        '<span class="tag">Марки автомобилей</span>' +
+        '<h2>С какими автомобилями работаем в Караганде</h2>' +
+        '<p class="sub">Поддержка конкретной модели, года выпуска и поколения иммобилайзера уточняется при обращении.</p>' +
+        '<div class="brands">' +
+          BRANDS.map(function (b) { return '<div><h3>' + esc(b.name) + '</h3><p>' + esc(b.desc) + '</p></div>'; }).join('') +
         '</div>' +
       '</div></section>' +
-      '<section class="sk-section" id="prices"><div class="sk-container">' +
-        '<div class="sk-section-head"><div class="sk-kicker">Прайс-лист</div><h2 class="sk-h2">Стоимость услуг в Караганде</h2><p class="sk-sublead">Точная цена зависит от марки, года выпуска авто и сложности работ — всегда согласовывается до начала ремонта.</p></div>' +
-        '<div class="sk-table-wrap"><table class="sk-table"><thead><tr><th>Услуга</th><th>Стоимость</th></tr></thead><tbody>' +
-          cfg.prices.map(function (p) { return '<tr><td>' + esc(p[0]) + '</td><td class="sk-price-tag">' + esc(p[1]) + '</td></tr>'; }).join('') +
+      '<section class="sec alt" id="prices"><div class="w">' +
+        '<span class="tag">Прайс-лист</span>' +
+        '<h2>Стоимость услуг в Караганде</h2>' +
+        '<p class="sub">Точная цена зависит от марки, года выпуска авто и сложности работ — всегда согласовывается до начала ремонта.</p>' +
+        '<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Услуга</th><th>Стоимость</th></tr></thead><tbody>' +
+          cfg.prices.map(function (p) { return '<tr><td>' + esc(p[0]) + '</td><td class="price-cell">' + esc(p[1]) + '</td></tr>'; }).join('') +
         '</tbody></table></div>' +
       '</div></section>' +
-      '<section class="sk-section" id="reviews"><div class="sk-container">' +
-        '<div class="sk-section-head"><div class="sk-kicker">Отклики клиентов</div><h2 class="sk-h2">Отзывы клиентов в Караганде</h2></div>' +
-        '<div class="sk-grid-3">' +
+      '<section class="sec dark" id="reviews"><div class="w">' +
+        '<span class="tag">Отклики клиентов</span>' +
+        '<h2>Отзывы клиентов в Караганде</h2>' +
+        '<p class="sub">Реальные примеры выполненных работ по замкам и автоключам.</p>' +
+        '<div class="rvs">' +
           cfg.reviews.map(function (r) {
-            return '<article class="sk-card"><span class="sk-review-tag">' + esc(r.tag) + '</span><h3>' + esc(r.car) + '</h3><p>' + esc(r.text) + '</p></article>';
+            return '<article class="rv"><div><div class="st">★★★★★</div><p style="margin-top:10px;">' + esc(r.text) + '</p></div><div class="rv-foot"><strong>' + esc(r.car) + '</strong><span>' + esc(r.tag) + '</span></div></article>';
           }).join('') +
         '</div>' +
       '</div></section>' +
-      '<section class="sk-section" id="faq"><div class="sk-container">' +
-        '<div class="sk-section-head"><div class="sk-kicker">Частые вопросы</div><h2 class="sk-h2">Ответы на популярные вопросы</h2></div>' +
-        '<div class="sk-faq-list">' +
+      '<section class="sec alt" id="faq"><div class="w">' +
+        '<span class="tag">Частые вопросы</span>' +
+        '<h2>Ответы на популярные вопросы</h2>' +
+        '<div class="faq">' +
           cfg.faq.map(function (q, idx) {
-            return '<details class="sk-faq"' + (idx === 0 ? ' open' : '') + '><summary>' + esc(q[0]) + '</summary><div class="sk-faq-body">' + q[1] + '</div></details>';
+            return '<details' + (idx === 0 ? ' open' : '') + '><summary>' + esc(q[0]) + '</summary><div class="ans">' + q[1] + '</div></details>';
           }).join('') +
         '</div>' +
       '</div></section>' +
-      '<section class="sk-section"><div class="sk-container">' +
-        '<div class="sk-section-head"><div class="sk-kicker">Все услуги по автозамкам и ключам</div><h2 class="sk-h2">Другие услуги в Караганде</h2></div>' +
-        '<div class="sk-grid-3">' + otherLinksHtml + '</div>' +
+      '<section class="sec"><div class="w">' +
+        '<span class="tag">Все услуги сервиса</span>' +
+        '<h2>Другие услуги по автозамкам и ключам в Караганде</h2>' +
+        '<div class="grid">' + otherLinksHtml + '</div>' +
+      '</div></section>' +
+      '<section class="sec dark final"><div class="w">' +
+        '<span class="tag">STO-SERVICE · Караганда</span>' +
+        '<h2>Нужна помощь с автозамком или ключом?</h2>' +
+        '<p class="sub">Позвоните или напишите в WhatsApp — уточним детали по вашему автомобилю и назовём точную стоимость.</p>' +
+        '<div class="cta">' +
+          '<a href="tel:' + PHONE_RAW + '" class="btn btn-call">Позвонить: ' + PHONE_BTN + '</a>' +
+          '<a href="https://wa.me/' + PHONE_WA + '" target="_blank" rel="noopener" class="btn btn-wa">Написать в WhatsApp</a>' +
+          '<a href="#stoBreadcrumbsBar" class="btn btn-ghost">Наверх ↑</a>' +
+        '</div>' +
       '</div></section>' +
     '</main>' +
-    '<footer class="sk-footer"><div class="sk-container"><div class="sk-footer-grid">' +
-      '<div><div style="font-size:18px;font-weight:900;color:#ffffff;margin-bottom:6px;">STO/SERVICE · КАРАГАНДА</div><p style="margin:0;max-width:440px;">' + esc(cfg.h1) + ' — профессиональный сервис в Караганде.</p></div>' +
-      '<div><div style="color:var(--lime);font-weight:800;font-size:12px;letter-spacing:0.12em;text-transform:uppercase;margin-bottom:8px;">Контакты</div>' +
-      '<div>Телефон: <a href="tel:' + PHONE_RAW + '" style="color:#ffffff;font-weight:700;">' + PHONE_FMT + '</a></div>' +
-      '<div style="margin-top:4px;">WhatsApp: <a href="https://wa.me/' + PHONE_WA + '" target="_blank" rel="noopener" style="color:#ffffff;font-weight:700;">Написать мастеру ↗</a></div></div>' +
-    '</div><div style="padding-top:18px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:12.5px;color:#8896ad;">' +
-      '<span>© STO-SERVICE.KZ · Караганда</span><a href="#sto-kgf-app" style="color:var(--lime);">Наверх ↑</a>' +
-    '</div></div></footer>' +
-    '<div class="sk-sticky-bar"><a href="tel:' + PHONE_RAW + '" class="sk-btn sk-btn-lime sk-btn-sm">Позвонить</a><a href="#quiz-key" class="sk-btn sk-btn-wa sk-btn-sm">Узнать цену</a></div>';
+    '<div id="stoStickyDock" class="sto-dock">' +
+      '<a href="tel:' + PHONE_RAW + '" class="d-call">Позвонить</a>' +
+      '<a href="https://wa.me/' + PHONE_WA + '" target="_blank" rel="noopener" class="d-wa">WhatsApp</a>' +
+      '<a href="#quiz-key" class="d-req">Расчёт</a>' +
+    '</div>';
 
   root.innerHTML = html;
 
@@ -775,13 +795,13 @@
       barEl.style.width = '100%';
       navEl.style.display = 'none';
       stageEl.innerHTML =
-        '<div class="sk-quiz-result">' +
-          '<span class="sk-quiz-badge">Готово к согласованию цены</span>' +
-          '<h3 style="margin:0 0 8px;font-size:21px;font-weight:900;color:#ffffff;">Отправьте параметры мастеру в Караганде</h3>' +
-          '<p style="margin:0 0 18px;font-size:14.5px;color:#dbe4f3;">Мастер уточнит совместимость и назовёт точную стоимость и время работы.</p>' +
-          '<div style="display:flex;flex-wrap:wrap;gap:10px;">' +
-            '<a href="' + waUrl + '" target="_blank" rel="noopener" class="sk-btn sk-btn-wa">Отправить в WhatsApp ↗</a>' +
-            '<button type="button" class="sk-btn sk-btn-lime" id="sk-quiz-restart">Пройти заново</button>' +
+        '<div style="padding:10px 0;">' +
+          '<span class="tag">Готово к согласованию цены</span>' +
+          '<h3 style="margin:0 0 8px;font-size:21px;color:#ffffff;">Отправьте параметры мастеру в Караганде</h3>' +
+          '<p style="margin:0 0 18px;font-size:14.5px;color:#d6d8dd;">Мастер уточнит совместимость и назовёт точную стоимость и время работы.</p>' +
+          '<div class="cta">' +
+            '<a href="' + waUrl + '" target="_blank" rel="noopener" class="btn btn-wa">Отправить в WhatsApp ↗</a>' +
+            '<button type="button" class="btn btn-ghost" id="sk-quiz-restart">Пройти заново</button>' +
           '</div>' +
         '</div>';
       var restartBtn = stageEl.querySelector('#sk-quiz-restart');
@@ -806,25 +826,25 @@
 
     if (cur.isInput) {
       stageEl.innerHTML =
-        '<h3 class="sk-quiz-q">' + esc(cur.title) + '</h3>' +
-        '<div style="margin-bottom:20px;"><input type="text" class="sk-input" id="sk-quiz-car" placeholder="Например: Toyota Camry 2019 / Hyundai Tucson" value="' + esc(quizState.car) + '" /></div>';
+        '<h3 class="quiz-q">' + esc(cur.title) + '</h3>' +
+        '<input type="text" class="quiz-input" id="sk-quiz-car" placeholder="Например: Toyota Camry 2019 / Hyundai Tucson" value="' + esc(quizState.car) + '" />';
       var inp = stageEl.querySelector('#sk-quiz-car');
       if (inp) inp.addEventListener('input', function () { quizState.car = inp.value; });
     } else {
-      var optsHtml = '<h3 class="sk-quiz-q">' + esc(cur.title) + '</h3><div class="sk-quiz-options">';
+      var optsHtml = '<h3 class="quiz-q">' + esc(cur.title) + '</h3><div class="quiz-opts">';
       cur.options.forEach(function (opt) {
         var active = quizState[cur.key] === opt.val ? ' is-selected' : '';
-        optsHtml += '<button type="button" class="sk-quiz-opt' + active + '" data-val="' + esc(opt.val) + '">' +
-          '<span class="sk-quiz-opt-title">' + esc(opt.title) + '</span>' +
-          '<span class="sk-quiz-opt-sub">' + esc(opt.sub) + '</span>' +
+        optsHtml += '<button type="button" class="quiz-opt' + active + '" data-val="' + esc(opt.val) + '">' +
+          '<span class="quiz-opt-t">' + esc(opt.title) + '</span>' +
+          '<span class="quiz-opt-s">' + esc(opt.sub) + '</span>' +
         '</button>';
       });
       optsHtml += '</div>';
       stageEl.innerHTML = optsHtml;
-      stageEl.querySelectorAll('.sk-quiz-opt').forEach(function (btn) {
+      stageEl.querySelectorAll('.quiz-opt').forEach(function (btn) {
         btn.addEventListener('click', function () {
           quizState[cur.key] = btn.getAttribute('data-val');
-          stageEl.querySelectorAll('.sk-quiz-opt').forEach(function (b) { b.classList.remove('is-selected'); });
+          stageEl.querySelectorAll('.quiz-opt').forEach(function (b) { b.classList.remove('is-selected'); });
           btn.classList.add('is-selected');
         });
       });
