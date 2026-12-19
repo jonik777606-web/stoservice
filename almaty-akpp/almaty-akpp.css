@@ -1,0 +1,693 @@
+/* =========================================================
+   STO-SERVICE.KZ · 13 страниц АКПП Алматы (/almaty/akpp/*)
+   Стиль идентичен /almaty/remont-akpp (#sto-p)
+   ========================================================= */
+#sto-p {
+  --ink: #17191d;
+  --ink-2: #22252b;
+  --paper: #ffffff;
+  --alt: #f1f1f3;
+  --warm: #fff3ee;
+  --line: #d9dae0;
+  --dark-line: #383c44;
+  --muted: #4a4e57;
+  --soft: #d6d8dd;
+  --dim: #b9bcc4;
+  --lime: #ff8562;
+  --lime-d: #b23f1c;
+  --wa: #0e7a40;
+  --r: 16px;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--ink);
+  background: var(--paper);
+  -webkit-font-smoothing: antialiased;
+  box-sizing: border-box;
+}
+
+#sto-p *,
+#sto-p *::before,
+#sto-p *::after {
+  box-sizing: border-box;
+}
+
+#sto-p a {
+  color: inherit;
+  text-decoration: none;
+}
+
+#sto-p .w {
+  width: min(1160px, calc(100% - 32px));
+  margin: 0 auto;
+}
+
+/* Breadcrumbs */
+#sto-p .bc {
+  background: var(--ink);
+  border-bottom: 1px solid #30343b;
+  color: var(--dim);
+  font-size: 14px;
+  padding: 12px 0;
+}
+
+#sto-p .bc-inner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+#sto-p .bc a:hover {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+#sto-p .bc .cur {
+  color: #f1f2f4;
+  font-weight: 600;
+}
+
+/* Sections */
+#sto-p section {
+  padding: clamp(38px, 6vw, 72px) 0;
+  background: var(--paper);
+  scroll-margin-top: 56px;
+}
+
+#sto-p section.alt {
+  background: var(--alt);
+}
+
+#sto-p section.warm {
+  background: var(--warm);
+  border-top: 1px solid #f2dccb;
+  border-bottom: 1px solid #f2dccb;
+}
+
+#sto-p section.dark {
+  background: var(--ink);
+  color: #f1f2f4;
+}
+
+#sto-p section.dark.hero {
+  background: radial-gradient(110% 90% at 90% 0, #2c3037 0, #17191d 62%);
+  padding: clamp(32px, 5vw, 60px) 0 clamp(38px, 5.5vw, 68px);
+}
+
+#sto-p section.dark.final {
+  border-top: 4px solid var(--lime);
+}
+
+/* Typography */
+#sto-p .tag {
+  display: inline-block;
+  font-size: 13px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--lime-d);
+  margin-bottom: 8px;
+}
+
+#sto-p .dark .tag {
+  color: var(--lime);
+}
+
+#sto-p h1 {
+  margin: 0 0 10px;
+  font-size: clamp(31px, 4.6vw, 54px);
+  line-height: 1.06;
+  letter-spacing: -0.025em;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+#sto-p .h1sub {
+  margin: 0 0 14px;
+  font-size: clamp(18px, 2vw, 22px);
+  font-weight: 750;
+  color: var(--lime);
+}
+
+#sto-p h2 {
+  margin: 0 0 12px;
+  font-size: clamp(25px, 3.5vw, 38px);
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  font-weight: 800;
+}
+
+#sto-p .dark h2 {
+  color: #ffffff;
+}
+
+#sto-p h3 {
+  margin: 0 0 8px;
+  font-size: 18px;
+  line-height: 1.25;
+  font-weight: 750;
+}
+
+#sto-p .lead {
+  font-size: clamp(16px, 1.7vw, 18.5px);
+  max-width: 62ch;
+  color: var(--soft);
+  margin: 0 0 20px;
+}
+
+#sto-p .sub {
+  max-width: 72ch;
+  color: var(--muted);
+  margin: 0 0 24px;
+}
+
+#sto-p .dark .sub {
+  color: var(--dim);
+}
+
+/* Checkmarks */
+#sto-p ul.ticks {
+  list-style: none;
+  margin: 0 0 24px;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 18px;
+}
+
+#sto-p ul.ticks li {
+  position: relative;
+  padding-left: 24px;
+  font-size: 15px;
+  color: #33363d;
+}
+
+#sto-p .dark ul.ticks li {
+  color: var(--soft);
+}
+
+#sto-p ul.ticks li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 7px;
+  width: 12px;
+  height: 7px;
+  border-left: 2.5px solid var(--lime-d);
+  border-bottom: 2.5px solid var(--lime-d);
+  transform: rotate(-45deg);
+}
+
+#sto-p .dark ul.ticks li::before {
+  border-color: var(--lime);
+}
+
+/* Buttons */
+#sto-p .cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+#sto-p .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 50px;
+  padding: 12px 22px;
+  border-radius: 12px;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1.15;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: filter 0.15s ease, transform 0.15s ease;
+  text-align: center;
+}
+
+#sto-p .btn:hover {
+  filter: brightness(1.07);
+}
+
+#sto-p .btn:active {
+  transform: translateY(1px);
+}
+
+#sto-p .btn-call {
+  background: var(--lime);
+  color: #121212;
+}
+
+#sto-p .btn-wa {
+  background: var(--wa);
+  color: #ffffff;
+}
+
+#sto-p .btn-ghost {
+  background: transparent;
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.72);
+}
+
+/* Hero Grid & Figure */
+#sto-p .hero .w {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: clamp(20px, 4vw, 48px);
+  align-items: start;
+}
+
+#sto-p .hero-aside {
+  background: var(--ink-2);
+  border: 1px solid var(--dark-line);
+  border-radius: 18px;
+  padding: 18px;
+}
+
+#sto-p .hero figure.ph {
+  margin: 0 0 14px;
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--dark-line);
+  background: var(--ink);
+}
+
+#sto-p .hero figure.ph img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+#sto-p .hero figure.ph figcaption {
+  position: static;
+  padding: 10px 12px;
+  background: var(--ink-2);
+  color: var(--dim);
+  font-size: 13px;
+  border-top: 1px solid var(--dark-line);
+}
+
+#sto-p .hphone {
+  display: block;
+  font-size: clamp(22px, 2.6vw, 28px);
+  font-weight: 850;
+  color: #ffffff;
+  margin: 4px 0 6px;
+}
+
+#sto-p .hphone:hover {
+  color: var(--lime);
+}
+
+#sto-p .parent-back {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(255, 133, 98, 0.10);
+  border-left: 4px solid var(--lime);
+  font-size: 13.5px;
+  color: #f1f2f4;
+}
+
+#sto-p .parent-back a {
+  color: var(--lime);
+  font-weight: 800;
+  text-decoration: underline;
+}
+
+/* Sticky Anchor Menu */
+#sto-p nav.anch {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid var(--line);
+}
+
+#sto-p .anch-inner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 10px 0;
+  scrollbar-width: none;
+}
+
+#sto-p .anch-inner::-webkit-scrollbar {
+  display: none;
+}
+
+#sto-p nav.anch a {
+  display: inline-block;
+  padding: 8px 13px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 650;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+#sto-p nav.anch a:hover {
+  background: var(--alt);
+}
+
+/* Grids & Cards */
+#sto-p .grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr));
+  gap: 14px;
+}
+
+#sto-p .grid.g2 {
+  grid-template-columns: repeat(auto-fill, minmax(min(340px, 100%), 1fr));
+}
+
+#sto-p .card {
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  padding: 18px 20px;
+}
+
+#sto-p .card.sit {
+  border-left: 4px solid var(--lime);
+}
+
+#sto-p .card p {
+  margin: 0;
+  font-size: 14.5px;
+  color: var(--muted);
+}
+
+#sto-p a.card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+#sto-p a.card:hover {
+  transform: translateY(-2px);
+  border-color: var(--lime);
+}
+
+#sto-p a.card .more {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--lime-d);
+}
+
+/* Note / Warning box */
+#sto-p .warn {
+  margin-top: 20px;
+  padding: 14px 18px;
+  background: #fff4ec;
+  border-left: 4px solid var(--lime-d);
+  border-radius: 0 12px 12px 0;
+  color: #4a2208;
+  font-size: 14.5px;
+}
+
+/* Steps */
+#sto-p ol.steps {
+  list-style: none;
+  counter-reset: st;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr));
+  gap: 14px;
+}
+
+#sto-p ol.steps li {
+  counter-increment: st;
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  padding: 18px 18px 18px 62px;
+  position: relative;
+}
+
+#sto-p ol.steps li::before {
+  content: counter(st);
+  position: absolute;
+  left: 16px;
+  top: 18px;
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  background: var(--lime);
+  color: #121212;
+  font-weight: 800;
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#sto-p ol.steps li p {
+  margin: 4px 0 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+/* Tables */
+#sto-p .tbl-wrap {
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  overflow-x: auto;
+}
+
+#sto-p table.tbl {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+  text-align: left;
+}
+
+#sto-p table.tbl th {
+  background: var(--ink);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 13px 16px;
+}
+
+#sto-p table.tbl td {
+  padding: 13px 16px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+
+#sto-p table.tbl tr:last-child td {
+  border-bottom: none;
+}
+
+#sto-p .hot {
+  font-weight: 800;
+  color: var(--lime-d);
+  white-space: nowrap;
+}
+
+/* Brands pills */
+#sto-p .brands {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(220px, 100%), 1fr));
+  gap: 12px;
+}
+
+#sto-p .brands > div {
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 14px 16px;
+}
+
+#sto-p .brands h3 {
+  font-size: 16px;
+  color: var(--lime-d);
+  margin: 0 0 4px;
+}
+
+/* Form (#zayavka) */
+#sto-p .req {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: 28px;
+  align-items: start;
+}
+
+#sto-p form#sto-form {
+  background: var(--ink-2);
+  border: 1px solid var(--dark-line);
+  border-radius: 18px;
+  padding: 20px;
+}
+
+#sto-p .f2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+#sto-p .fg {
+  margin-bottom: 12px;
+}
+
+#sto-p .flabel {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--dim);
+  margin-bottom: 5px;
+}
+
+#sto-p .finput {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid #9fb09a;
+  background: #f8faf5;
+  font-family: inherit;
+  font-size: 15px;
+  color: var(--ink);
+}
+
+#sto-p textarea.finput {
+  min-height: 84px;
+  resize: vertical;
+}
+
+/* FAQ */
+#sto-p .faq {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 920px;
+}
+
+#sto-p .faq details {
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 16px 18px;
+}
+
+#sto-p .faq summary {
+  font-size: 16px;
+  font-weight: 750;
+  color: var(--ink);
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+#sto-p .faq summary::-webkit-details-marker {
+  display: none;
+}
+
+#sto-p .faq summary::after {
+  content: "+";
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--lime-d);
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+#sto-p .faq details[open] summary::after {
+  content: "–";
+}
+
+#sto-p .faq .ans {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  font-size: 14.5px;
+  color: #2f3a36;
+}
+
+/* Mobile Dock */
+#sto-p .sto-dock {
+  display: none;
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 80;
+  background: rgba(23, 25, 29, 0.96);
+  backdrop-filter: blur(6px);
+  border-top: 1px solid var(--dark-line);
+  padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+#sto-p .sto-dock a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 50px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 800;
+  text-align: center;
+}
+
+#sto-p .sto-dock .d-call {
+  background: var(--lime);
+  color: #121212;
+}
+
+#sto-p .sto-dock .d-wa {
+  background: var(--wa);
+  color: #ffffff;
+}
+
+#sto-p .sto-dock .d-req {
+  background: #f1f2f4;
+  color: var(--ink);
+}
+
+/* Hide duplicate breadcrumbs from global #shx */
+body:has(#sto-p) nav[aria-label="Вы здесь"] {
+  display: none !important;
+}
+
+@media (max-width: 900px) {
+  #sto-p .hero .w,
+  #sto-p .req {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 760px) {
+  #sto-p ul.ticks,
+  #sto-p .f2 {
+    grid-template-columns: 1fr;
+  }
+
+  #sto-p .sto-dock {
+    display: grid;
+  }
+
+  #sto-p section.dark.final {
+    padding-bottom: 92px;
+  }
+}
