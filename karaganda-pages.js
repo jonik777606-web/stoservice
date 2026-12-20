@@ -609,6 +609,68 @@
   };
 
   var cfg = DATA[pageKey] || DATA['dublikat-avtoklyucha'];
+  
+var PAGE_URL = 'https://sto-service.kz/karaganda/' + pageKey;
+  var HERO_IMG = 'https://jonik777606-web.github.io/stoservice/' + pageKey + '.jpg?v=1';
+
+  if (document.head) {
+    if (!document.head.querySelector('meta[property="og:image"]')) {
+      var ogImg = document.createElement('meta');
+      ogImg.setAttribute('property', 'og:image');
+      ogImg.setAttribute('content', HERO_IMG);
+      document.head.appendChild(ogImg);
+    }
+    if (!document.getElementById('sto-kgf-jsonld') && !document.head.querySelector('script[type="application/ld+json"]')) {
+      var ld = document.createElement('script');
+      ld.id = 'sto-kgf-jsonld';
+      ld.type = 'application/ld+json';
+      ld.textContent = JSON.stringify({
+        '@context': 'https://schema.org',
+        '@graph': [
+          {
+            '@type': 'AutoRepair',
+            '@id': 'https://sto-service.kz/#organization',
+            'name': 'STO-SERVICE.KZ — Караганда',
+            'url': 'https://sto-service.kz/',
+            'telephone': PHONE_RAW,
+            'address': { '@type': 'PostalAddress', 'addressLocality': 'Караганда', 'addressCountry': 'KZ' },
+            'areaServed': { '@type': 'City', 'name': 'Караганда' }
+          },
+          {
+            '@type': 'WebPage',
+            '@id': PAGE_URL + '#webpage',
+            'url': PAGE_URL,
+            'name': cfg.h1,
+            'isPartOf': { '@id': 'https://sto-service.kz/#organization' }
+          },
+          {
+            '@type': 'Service',
+            '@id': PAGE_URL + '#service',
+            'name': cfg.h1,
+            'provider': { '@id': 'https://sto-service.kz/#organization' },
+            'areaServed': { '@type': 'City', 'name': 'Караганда' },
+            'description': cfg.lead,
+            'url': PAGE_URL
+          },
+          {
+            '@type': 'BreadcrumbList',
+            'itemListElement': [
+              { '@type': 'ListItem', 'position': 1, 'name': 'Главная', 'item': 'https://sto-service.kz/' },
+              { '@type': 'ListItem', 'position': 2, 'name': cfg.h1, 'item': PAGE_URL }
+            ]
+          },
+          {
+            '@type': 'FAQPage',
+            'mainEntity': cfg.faq.map(function (q) {
+              return { '@type': 'Question', 'name': q[0], 'acceptedAnswer': { '@type': 'Answer', 'text': q[1].replace(/<[^>]+>/g, '') } };
+            })
+          }
+        ]
+      });
+      document.head.appendChild(ld);
+    }
+  }
+
   var quizState = { step: 0, car: '' };
   cfg.quizSteps.forEach(function (s) {
     if (!s.isInput && s.options && s.options.length) {
