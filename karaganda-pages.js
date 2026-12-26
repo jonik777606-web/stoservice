@@ -3,10 +3,10 @@
   if (!root) return;
 
   var pageKey = root.getAttribute('data-page') || 'dublikat-avtoklyucha';
-  var PHONE_RAW = '+77475480101';
-  var PHONE_WA = '77475480101';
-  var PHONE_FMT = '+7 (747) 548-01-01';
-  var PHONE_BTN = '+7 747 548-01-01';
+  var PHONE_RAW = '+77475747999';
+  var PHONE_WA = '77475747999';
+  var PHONE_FMT = '+7 (747) 574-79-99';
+  var PHONE_BTN = '+7 747 574-79-99';
 
   var ALL_PAGES = [
     { key: 'vskrytie-avto', url: 'https://sto-service.kz/karaganda/vskrytie-avto', title: 'Вскрытие автомобилей в Караганде' },
